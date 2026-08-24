@@ -1,42 +1,39 @@
 void main() {
     Scanner sc = new Scanner(System.in);
-    int maiorIdade = -1;
-    int menorIdade = 999;
-    int qtdMulheres = 0;
+    char[] gabarito = new char[8];
 
-    System.out.println("Digite a idade (-1 para parar):");
-    int idade = sc.nextInt();
+    System.out.println("Digite o gabarito:");
+    String lido = sc.next();
+    for(int i = 0; i < 8; i++) {
+        gabarito[i] = lido.charAt(i);
+    }
 
-    while (idade != -1) {
-        System.out.println("Sexo (masculino ou feminino):");
-        String sexo = sc.next();
-        System.out.println("Olhos (azuis, verdes ou castanhos):");
-        String olhos = sc.next();
-        System.out.println("Cabelos (louros, castanhos, pretos):");
-        String cabelos = sc.next();
+    int aprovados = 0;
 
-        if (idade > maiorIdade) {
-            maiorIdade = idade;
+    for (int i = 0; i < 10; i++) {
+        System.out.println("Digite o numero do aluno:");
+        int numeroAluno = sc.nextInt();
+
+        System.out.println("Digite as respostas do aluno:");
+        String respStr = sc.next();
+        char[] respostas = new char[8];
+        for(int j = 0; j < 8; j++) {
+            respostas[j] = respStr.charAt(j);
         }
-        if (idade < menorIdade) {
-            menorIdade = idade;
-        }
 
-        if (sexo.equals("feminino")) {
-            if (idade >= 18 && idade <= 35) {
-                if (olhos.equals("verdes")) {
-                    if (cabelos.equals("louros")) {
-                        qtdMulheres = qtdMulheres + 1;
-                    }
-                }
+        int nota = 0;
+        for(int j = 0; j < 8; j++) {
+            if(respostas[j] == gabarito[j]) {
+                nota = nota + 1;
             }
         }
 
-        System.out.println("Digite a idade (-1 para parar):");
-        idade = sc.nextInt();
+        System.out.println("O aluno " + numeroAluno + " tirou nota " + nota);
+        if (nota >= 6) {
+            aprovados = aprovados + 1;
+        }
     }
 
-    System.out.println("A maior idade e: " + maiorIdade);
-    System.out.println("A menor idade e: " + menorIdade);
-    System.out.println("Quantidade de mulheres loiras do olho verde (18 a 35 anos): " + qtdMulheres);
+    double porcentagem = (aprovados * 100.0) / 10;
+    System.out.println("Porcentagem de aprovacao: " + porcentagem + "%");
 }
