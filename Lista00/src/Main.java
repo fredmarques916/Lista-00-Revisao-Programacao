@@ -1,39 +1,30 @@
 void main() {
     Scanner sc = new Scanner(System.in);
-    char[] gabarito = new char[8];
+    double[] temp = new double[12];
+    String[] meses = {"janeiro", "fevereiro", "marco", "abril", "maio", "junho",
+            "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"};
 
-    System.out.println("Digite o gabarito:");
-    String lido = sc.next();
-    for(int i = 0; i < 8; i++) {
-        gabarito[i] = lido.charAt(i);
+    for (int i = 0; i < 12; i++) {
+        System.out.println("Digite a temperatura de " + meses[i] + ":");
+        temp[i] = sc.nextDouble();
     }
 
-    int aprovados = 0;
+    double maior = temp[0];
+    int mesDaMaior = 0;
+    double menor = temp[0];
+    int mesDaMenor = 0;
 
-    for (int i = 0; i < 10; i++) {
-        System.out.println("Digite o numero do aluno:");
-        int numeroAluno = sc.nextInt();
-
-        System.out.println("Digite as respostas do aluno:");
-        String respStr = sc.next();
-        char[] respostas = new char[8];
-        for(int j = 0; j < 8; j++) {
-            respostas[j] = respStr.charAt(j);
+    for (int i = 0; i < 12; i++) {
+        if (temp[i] > maior) {
+            maior = temp[i];
+            mesDaMaior = i;
         }
-
-        int nota = 0;
-        for(int j = 0; j < 8; j++) {
-            if(respostas[j] == gabarito[j]) {
-                nota = nota + 1;
-            }
-        }
-
-        System.out.println("O aluno " + numeroAluno + " tirou nota " + nota);
-        if (nota >= 6) {
-            aprovados = aprovados + 1;
+        if (temp[i] < menor) {
+            menor = temp[i];
+            mesDaMenor = i;
         }
     }
 
-    double porcentagem = (aprovados * 100.0) / 10;
-    System.out.println("Porcentagem de aprovacao: " + porcentagem + "%");
+    System.out.println("Maior temperatura foi " + maior + " em " + meses[mesDaMaior]);
+    System.out.println("Menor temperatura foi " + menor + " em " + meses[mesDaMenor]);
 }
