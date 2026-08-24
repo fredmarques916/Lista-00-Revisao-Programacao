@@ -1,30 +1,37 @@
 void main() {
     Scanner sc = new Scanner(System.in);
-    double[] temp = new double[12];
-    String[] meses = {"janeiro", "fevereiro", "marco", "abril", "maio", "junho",
-            "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"};
+    double[] precos = new double[10];
+    int[] quantidades = new int[10];
 
-    for (int i = 0; i < 12; i++) {
-        System.out.println("Digite a temperatura de " + meses[i] + ":");
-        temp[i] = sc.nextDouble();
+    for (int i = 0; i < 10; i++) {
+        System.out.println("Preço do objeto " + (i+1) + ":");
+        precos[i] = sc.nextDouble();
+        System.out.println("Quantidade do objeto " + (i+1) + ":");
+        quantidades[i] = sc.nextInt();
     }
 
-    double maior = temp[0];
-    int mesDaMaior = 0;
-    double menor = temp[0];
-    int mesDaMenor = 0;
+    double totalVendasGeral = 0;
+    double valorMaisVendido = -1;
+    int posicaoMaisVendido = -1;
 
-    for (int i = 0; i < 12; i++) {
-        if (temp[i] > maior) {
-            maior = temp[i];
-            mesDaMaior = i;
-        }
-        if (temp[i] < menor) {
-            menor = temp[i];
-            mesDaMenor = i;
+    System.out.println("--- RELATÓRIO ---");
+    for (int i = 0; i < 10; i++) {
+        double totalObjeto = precos[i] * quantidades[i];
+        totalVendasGeral = totalVendasGeral + totalObjeto;
+
+        System.out.println("Objeto " + (i+1) + ": Quantidade=" + quantidades[i] + " | Unitário=R$" + precos[i] + " | Total=R$" + totalObjeto);
+
+        if (totalObjeto > valorMaisVendido) {
+            valorMaisVendido = totalObjeto;
+            posicaoMaisVendido = i;
         }
     }
 
-    System.out.println("Maior temperatura foi " + maior + " em " + meses[mesDaMaior]);
-    System.out.println("Menor temperatura foi " + menor + " em " + meses[mesDaMenor]);
+    double comissao = totalVendasGeral * 0.05;
+    double salarioFinal = 545.00 + comissao;
+
+    System.out.println("Total geral das vendas: R$ " + totalVendasGeral);
+    System.out.println("Comissao: R$ " + comissao);
+    System.out.println("Salario do vendedor: R$ " + salarioFinal);
+    System.out.println("O objeto que rendeu mais esta na posicao " + posicaoMaisVendido + " (Rendeu R$ " + valorMaisVendido + ")");
 }
