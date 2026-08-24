@@ -1,44 +1,26 @@
 void main() {
     Scanner sc = new Scanner(System.in);
-    int[] vetor = new int[3];
-    System.out.println("Digite o x:");
-    vetor[0] = sc.nextInt();
-    System.out.println("Digite o y:");
-    vetor[1] = sc.nextInt();
-    System.out.println("Digite o z:");
-    vetor[2] = sc.nextInt();
+    System.out.println("Quantos alunos?");
+    int n = sc.nextInt();
 
-    int x = vetor[0];
-    int y = vetor[1];
-    int z = vetor[2];
-
-    int maior = x;
-    if (y > maior) { maior = y; }
-    if (z > maior) { maior = z; }
-
-    int menor = x;
-    if (y < menor) { menor = y; }
-    if (z < menor) { menor = z; }
-
-    System.out.println("Maior: " + maior);
-    System.out.println("Menor: " + menor);
-
-    int inicio = y;
-    int fim = z;
-    if (y > z) {
-        inicio = z;
-        fim = y;
+    int[] modular = new int[n];
+    System.out.println("Digite as matrículas de Modular:");
+    for(int i = 0; i < n; i++) {
+        modular[i] = sc.nextInt();
     }
 
-    if (x >= inicio && x <= fim) {
-        System.out.println("x esta dentro do intervalo");
-    } else {
-        System.out.println("x esta fora do intervalo");
+    int[] calculo = new int[n];
+    System.out.println("Digite as matrículas de Calculo:");
+    for(int i = 0; i < n; i++) {
+        calculo[i] = sc.nextInt();
     }
 
-    if (x % y == 0 && x % z == 0) {
-        System.out.println("x é divisivel por y e z");
-    } else {
-        System.out.println("x não é divisivel por ambos");
+    System.out.println("Alunos que estão nas duas:");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (modular[i] == calculo[j]) {
+                System.out.println(modular[i]);
+            }
+        }
     }
 }
