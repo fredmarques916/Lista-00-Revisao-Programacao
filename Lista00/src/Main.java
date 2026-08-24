@@ -1,37 +1,31 @@
 void main() {
     Scanner sc = new Scanner(System.in);
-    double[] precos = new double[10];
-    int[] quantidades = new int[10];
+    int[] numeros = new int[6];
 
-    for (int i = 0; i < 10; i++) {
-        System.out.println("Preço do objeto " + (i+1) + ":");
-        precos[i] = sc.nextDouble();
-        System.out.println("Quantidade do objeto " + (i+1) + ":");
-        quantidades[i] = sc.nextInt();
+    for(int i = 0; i < 6; i++) {
+        System.out.println("Digite o numero " + (i+1) + ":");
+        numeros[i] = sc.nextInt();
     }
 
-    double totalVendasGeral = 0;
-    double valorMaisVendido = -1;
-    int posicaoMaisVendido = -1;
+    int somaPares = 0;
+    int quantidadeImpares = 0;
 
-    System.out.println("--- RELATÓRIO ---");
-    for (int i = 0; i < 10; i++) {
-        double totalObjeto = precos[i] * quantidades[i];
-        totalVendasGeral = totalVendasGeral + totalObjeto;
-
-        System.out.println("Objeto " + (i+1) + ": Quantidade=" + quantidades[i] + " | Unitário=R$" + precos[i] + " | Total=R$" + totalObjeto);
-
-        if (totalObjeto > valorMaisVendido) {
-            valorMaisVendido = totalObjeto;
-            posicaoMaisVendido = i;
+    System.out.println("RELATÓRIO");
+    System.out.println("Os numeros pares sao:");
+    for(int i = 0; i < 6; i++) {
+        if (numeros[i] % 2 == 0) {
+            System.out.println("numero " + numeros[i] + " na posicao " + (i+1));
+            somaPares = somaPares + numeros[i];
         }
     }
+    System.out.println("Soma dos pares = " + somaPares);
 
-    double comissao = totalVendasGeral * 0.05;
-    double salarioFinal = 545.00 + comissao;
-
-    System.out.println("Total geral das vendas: R$ " + totalVendasGeral);
-    System.out.println("Comissao: R$ " + comissao);
-    System.out.println("Salario do vendedor: R$ " + salarioFinal);
-    System.out.println("O objeto que rendeu mais esta na posicao " + posicaoMaisVendido + " (Rendeu R$ " + valorMaisVendido + ")");
+    System.out.println("Os numeros impares sao:");
+    for(int i = 0; i < 6; i++) {
+        if (numeros[i] % 2 != 0) {
+            System.out.println("numero " + numeros[i] + " na posicao " + (i+1));
+            quantidadeImpares = quantidadeImpares + 1;
+        }
+    }
+    System.out.println("Quantidade de impares = " + quantidadeImpares);
 }
